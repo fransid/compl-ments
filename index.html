@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compléments Circonstanciels – CM2 | Sid KHALIFA</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bleu: #1a3a6b;
+    --bleu-clair: #2e6bc9;
+    --jaune: #f5c518;
+    --vert: #27ae60;
+    --rouge: #e74c3c;
+    --orange: #e67e22;
+    --violet: #8e44ad;
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --texte: #1c1c2e;
+    --gris: #6b7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--texte);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--bleu) 0%, var(--bleu-clair) 100%);
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,.07);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,.05);
+    border-radius: 50%;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--jaune);
+    color: var(--bleu);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .25rem .9rem;
+    border-radius: 20px;
+    margin-bottom: .8rem;
+  }
+  header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    text-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  header h1 span { color: var(--jaune); }
+  .header-sub {
+    margin-top: .5rem;
+    color: rgba(255,255,255,.8);
+    font-size: .95rem;
+    font-weight: 600;
+  }
+  .author-tag {
+    margin-top: 1rem;
+    display: inline-block;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 700;
+    padding: .3rem 1.1rem;
+    border-radius: 30px;
+    border: 1px solid rgba(255,255,255,.35);
+    letter-spacing: .04em;
+  }
+
+  /* ── LEGENDE ── */
+  .legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    justify-content: center;
+    padding: 1.2rem 1.5rem;
+    background: #fff;
+    border-bottom: 2px solid #e5e9f5;
+  }
+  .leg-item {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    font-size: .82rem;
+    font-weight: 700;
+  }
+  .leg-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-t { background: #2e6bc9; }
+  .dot-l { background: #27ae60; }
+  .dot-m { background: #e67e22; }
+  .dot-c { background: #8e44ad; }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(26,58,107,.10);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: .9rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+  }
+  .card-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  .card-body { padding: 1.1rem 1.4rem 1.4rem; }
+
+  /* Cours */
+  .cours-header { background: linear-gradient(90deg,#1a3a6b,#2e6bc9); }
+  .cours-header .card-icon { background: rgba(255,255,255,.18); color:#fff; }
+  .cours-header .card-title { color:#fff; }
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .type-card {
+    border-radius: 12px;
+    padding: 1rem;
+    border-left: 5px solid;
+  }
+  .type-card.temps  { background: #eff6ff; border-color: #2e6bc9; }
+  .type-card.lieu   { background: #f0fdf4; border-color: #27ae60; }
+  .type-card.maniere{ background: #fff7ed; border-color: #e67e22; }
+  .type-card.cause  { background: #faf5ff; border-color: #8e44ad; }
+  .type-card h3 {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: .92rem;
+    margin-bottom: .35rem;
+  }
+  .type-card.temps   h3 { color: #2e6bc9; }
+  .type-card.lieu    h3 { color: #27ae60; }
+  .type-card.maniere h3 { color: #e67e22; }
+  .type-card.cause   h3 { color: #8e44ad; }
+  .type-card p { font-size: .82rem; line-height: 1.55; }
+  .type-card .mots-cles {
+    margin-top: .5rem;
+    font-size: .76rem;
+    font-weight: 700;
+    font-style: italic;
+    opacity: .75;
+  }
+  .type-card .exemple {
+    margin-top: .5rem;
+    font-size: .8rem;
+    background: rgba(0,0,0,.05);
+    border-radius: 6px;
+    padding: .3rem .55rem;
+  }
+  .astuce {
+    margin-top: 1rem;
+    background: #fffbea;
+    border: 1.5px dashed #f5c518;
+    border-radius: 10px;
+    padding: .8rem 1rem;
+    font-size: .85rem;
+    line-height: 1.6;
+  }
+  .astuce strong { color: #c79300; }
+
+  /* Exercice headers */
+  .ex1-header { background: linear-gradient(90deg,#155e3a,#27ae60); }
+  .ex1-header .card-icon { background: rgba(255,255,255,.18); color:#fff; }
+  .ex1-header .card-title { color:#fff; }
+
+  .ex2-header { background: linear-gradient(90deg,#92370a,#e67e22); }
+  .ex2-header .card-icon { background: rgba(255,255,255,.18); color:#fff; }
+  .ex2-header .card-title { color:#fff; }
+
+  .ex3-header { background: linear-gradient(90deg,#5b1c8a,#8e44ad); }
+  .ex3-header .card-icon { background: rgba(255,255,255,.18); color:#fff; }
+  .ex3-header .card-title { color:#fff; }
+
+  /* Exercice 1 : Identifier */
+  .phrases-list { list-style: none; display: flex; flex-direction: column; gap: .85rem; }
+  .phrase-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+  }
+  .phrase-num {
+    width: 28px; height: 28px; min-width: 28px;
+    border-radius: 50%;
+    background: #1a3a6b;
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: .82rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .phrase-text { font-size: .92rem; line-height: 1.65; flex: 1; }
+  .cc-souligné {
+    display: inline;
+    border-bottom: 2.5px solid;
+    font-weight: 700;
+    cursor: default;
+  }
+  .cc-temps   { border-color: #2e6bc9; color: #1a4a99; }
+  .cc-lieu    { border-color: #27ae60; color: #1a7340; }
+  .cc-maniere { border-color: #e67e22; color: #a04e0a; }
+  .cc-cause   { border-color: #8e44ad; color: #5b1c8a; }
+
+  /* Exercice 2 : QCM */
+  .qcm-list { display: flex; flex-direction: column; gap: 1.1rem; }
+  .qcm-item { border: 1.5px solid #e5e9f5; border-radius: 12px; padding: 1rem; }
+  .qcm-question { font-weight: 700; font-size: .92rem; margin-bottom: .6rem; }
+  .qcm-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .qcm-btn {
+    padding: .38rem .9rem;
+    border-radius: 8px;
+    border: 2px solid #d1d5db;
+    background: #f9fafb;
+    font-family: 'Nunito', sans-serif;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .18s;
+  }
+  .qcm-btn:hover { border-color: #2e6bc9; background: #eff6ff; }
+  .qcm-btn.correct { background: #d1fae5; border-color: #27ae60; color: #155e3a; }
+  .qcm-btn.wrong   { background: #fee2e2; border-color: #e74c3c; color: #7f1d1d; }
+  .qcm-btn.show-correct { background: #d1fae5; border-color: #27ae60; color: #155e3a; }
+  .feedback {
+    margin-top: .55rem;
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .35rem .7rem;
+    border-radius: 7px;
+    display: none;
+  }
+  .feedback.ok  { background: #d1fae5; color: #155e3a; display: block; }
+  .feedback.nok { background: #fee2e2; color: #7f1d1d; display: block; }
+
+  /* Exercice 3 : Glisser-déposer / Classer */
+  .classer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .classer-col {
+    border-radius: 12px;
+    padding: .9rem;
+    min-height: 120px;
+  }
+  .classer-col.temps   { background: #eff6ff; border: 2px dashed #2e6bc9; }
+  .classer-col.lieu    { background: #f0fdf4; border: 2px dashed #27ae60; }
+  .classer-col.maniere { background: #fff7ed; border: 2px dashed #e67e22; }
+  .classer-col.cause   { background: #faf5ff; border: 2px dashed #8e44ad; }
+  .classer-col-title {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: .85rem;
+    margin-bottom: .6rem;
+  }
+  .classer-col.temps   .classer-col-title { color: #2e6bc9; }
+  .classer-col.lieu    .classer-col-title { color: #27ae60; }
+  .classer-col.maniere .classer-col-title { color: #e67e22; }
+  .classer-col.cause   .classer-col-title { color: #8e44ad; }
+
+  .mots-a-classer {
+    display: flex; flex-wrap: wrap; gap: .5rem;
+    margin-bottom: 1.1rem;
+    padding: .8rem;
+    background: #f1f5f9;
+    border-radius: 10px;
+  }
+  .mot-chip {
+    padding: .32rem .75rem;
+    border-radius: 20px;
+    background: #fff;
+    border: 2px solid #d1d5db;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: all .18s;
+  }
+  .mot-chip:hover { border-color: #2e6bc9; background: #eff6ff; }
+  .mot-chip.placed { opacity: .4; pointer-events: none; }
+
+  .drop-zone {
+    min-height: 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    align-content: flex-start;
+  }
+  .drop-chip {
+    padding: .28rem .65rem;
+    border-radius: 20px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+  }
+  .drop-chip.temps   { background: #2e6bc9; }
+  .drop-chip.lieu    { background: #27ae60; }
+  .drop-chip.maniere { background: #e67e22; }
+  .drop-chip.cause   { background: #8e44ad; }
+
+  /* Boutons */
+  .btn-row { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.1rem; }
+  .btn {
+    padding: .5rem 1.2rem;
+    border-radius: 9px;
+    border: none;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+  .btn-primary { background: #1a3a6b; color: #fff; }
+  .btn-success { background: #27ae60; color: #fff; }
+  .btn-warning { background: #e67e22; color: #fff; }
+  .btn-reset   { background: #e5e9f5; color: #1a3a6b; }
+
+  /* Corrigé */
+  .corrige-header { background: linear-gradient(90deg,#7f1d1d,#e74c3c); }
+  .corrige-header .card-icon { background: rgba(255,255,255,.18); color:#fff; }
+  .corrige-header .card-title { color:#fff; }
+
+  .corrige-section { display: none; }
+  .corrige-section.visible { display: block; }
+
+  .corrige-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+  }
+  .corrige-table th {
+    background: #1a3a6b;
+    color: #fff;
+    padding: .55rem .8rem;
+    text-align: left;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+  }
+  .corrige-table td {
+    padding: .5rem .8rem;
+    border-bottom: 1px solid #e5e9f5;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  .corrige-table tr:nth-child(even) td { background: #f8f9ff; }
+  .badge {
+    display: inline-block;
+    padding: .18rem .65rem;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .badge.t { background: #dbeafe; color: #1a4a99; }
+  .badge.l { background: #d1fae5; color: #155e3a; }
+  .badge.m { background: #ffedd5; color: #92370a; }
+  .badge.c { background: #ede9fe; color: #5b1c8a; }
+
+  /* Score */
+  .score-box {
+    margin-top: 1rem;
+    padding: .9rem 1.2rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#1a3a6b,#2e6bc9);
+    color: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1rem;
+    text-align: center;
+    display: none;
+  }
+  .score-box.visible { display: block; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .78rem;
+    color: var(--gris);
+    border-top: 1px solid #e5e9f5;
+    background: #fff;
+  }
+  footer strong { color: var(--bleu); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-badge">Grammaire CM2</div>
+  <h1>Les <span>Compléments Circonstanciels</span></h1>
+  <p class="header-sub">Temps · Lieu · Manière · Cause</p>
+  <div class="author-tag">✏️ Exercice de Sid KHALIFA</div>
+</header>
+
+<!-- LÉGENDE -->
+<div class="legende">
+  <div class="leg-item"><div class="leg-dot dot-t"></div>Temps</div>
+  <div class="leg-item"><div class="leg-dot dot-l"></div>Lieu</div>
+  <div class="leg-item"><div class="leg-dot dot-m"></div>Manière</div>
+  <div class="leg-item"><div class="leg-dot dot-c"></div>Cause</div>
+</div>
+
+<main>
+
+  <!-- ══════════════════════════════════════════
+       COURS
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="card-header cours-header">
+      <div class="card-icon">📚</div>
+      <div class="card-title">Leçon – Les compléments circonstanciels (CC)</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.9rem;margin-bottom:1rem;line-height:1.7;">
+        Un <strong>complément circonstanciel</strong> est un mot ou groupe de mots qui apporte des informations supplémentaires sur
+        <strong>les circonstances de l'action</strong>. Il répond aux questions : <em>Quand ? Où ? Comment ? Pourquoi ?</em>
+        Il est généralement <strong>supprimable</strong> et <strong>déplaçable</strong> dans la phrase.
+      </p>
+      <div class="type-grid">
+        <div class="type-card temps">
+          <h3>⏰ CC de Temps</h3>
+          <p>Il indique <strong>quand</strong> se passe l'action.</p>
+          <div class="mots-cles">🔑 Quand ? Depuis quand ? Jusqu'à quand ?</div>
+          <div class="exemple">Ex : <strong>Hier soir</strong>, nous avons dîné ensemble.</div>
+        </div>
+        <div class="type-card lieu">
+          <h3>📍 CC de Lieu</h3>
+          <p>Il indique <strong>où</strong> se passe l'action.</p>
+          <div class="mots-cles">🔑 Où ? D'où ? Jusqu'où ?</div>
+          <div class="exemple">Ex : Les enfants jouent <strong>dans le jardin</strong>.</div>
+        </div>
+        <div class="type-card maniere">
+          <h3>🎭 CC de Manière</h3>
+          <p>Il indique <strong>comment</strong> se passe l'action.</p>
+          <div class="mots-cles">🔑 Comment ? De quelle façon ?</div>
+          <div class="exemple">Ex : Il chante <strong>avec beaucoup de talent</strong>.</div>
+        </div>
+        <div class="type-card cause">
+          <h3>❓ CC de Cause</h3>
+          <p>Il indique <strong>pourquoi</strong> se passe l'action.</p>
+          <div class="mots-cles">🔑 Pourquoi ? Pour quelle raison ?</div>
+          <div class="exemple">Ex : <strong>À cause de la pluie</strong>, le match est annulé.</div>
+        </div>
+      </div>
+      <div class="astuce">
+        💡 <strong>Astuce :</strong> Pour vérifier qu'un groupe de mots est bien un CC, essaie de le
+        <strong>supprimer</strong> ou de le <strong>déplacer</strong> dans la phrase. Si la phrase reste correcte, c'est un CC !
+        <br><em>Ex : « Le soir, Lucas lit un livre dans sa chambre. » → On peut dire « Lucas lit un livre dans sa chambre le soir. » ✓</em>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       EXERCICE 1 – Identifier et souligner
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="card-header ex1-header">
+      <div class="card-icon">🔍</div>
+      <div class="card-title">Exercice 1 – Repère et identifie les CC</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.88rem;margin-bottom:1rem;color:#555;">
+        <strong>Consigne :</strong> Dans chaque phrase, observe les compléments circonstanciels soulignés et indique leur nature en cochant la bonne réponse.
+      </p>
+
+      <ul class="phrases-list" id="ex1-list">
+        <!-- Q1 -->
+        <li class="phrase-item">
+          <div class="phrase-num">1</div>
+          <div style="flex:1;">
+            <div class="phrase-text">
+              <span class="cc-souligné cc-temps">Le matin</span>, les oiseaux chantent joyeusement.
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" onclick="checkEx1(this,1,'T')" data-q="1" data-ans="T" style="padding:.28rem .7rem;font-size:.78rem;background:#dbeafe;color:#1a4a99;border-radius:7px;border:2px solid #2e6bc9;">⏰ Temps</button>
+              <button class="btn" onclick="checkEx1(this,1,'L')" data-q="1" data-ans="L" style="padding:.28rem .7rem;font-size:.78rem;background:#d1fae5;color:#155e3a;border-radius:7px;border:2px solid #27ae60;">📍 Lieu</button>
+              <button class="btn" onclick="checkEx1(this,1,'M')" data-q="1" data-ans="M" style="padding:.28rem .7rem;font-size:.78rem;background:#ffedd5;color:#92370a;border-radius:7px;border:2px solid #e67e22;">🎭 Manière</button>
+              <button class="btn" onclick="checkEx1(this,1,'C')" data-q="1" data-ans="C" style="padding:.28rem .7rem;font-size:.78rem;background:#ede9fe;color:#5b1c8a;border-radius:7px;border:2px solid #8e44ad;">❓ Cause</button>
+            </div>
+            <div class="feedback" id="fb1"></div>
+          </div>
+        </li>
+        <!-- Q2 -->
+        <li class="phrase-item">
+          <div class="phrase-num">2</div>
+          <div style="flex:1;">
+            <div class="phrase-text">
+              Emma range ses affaires <span class="cc-souligné cc-lieu">dans son casier</span>.
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" onclick="checkEx1(this,2,'T')" style="padding:.28rem .7rem;font-size:.78rem;background:#dbeafe;color:#1a4a99;border-radius:7px;border:2px solid #2e6bc9;">⏰ Temps</button>
+              <button class="btn" onclick="checkEx1(this,2,'L')" style="padding:.28rem .7rem;font-size:.78rem;background:#d1fae5;color:#155e3a;border-radius:7px;border:2px solid #27ae60;">📍 Lieu</button>
+              <button class="btn" onclick="checkEx1(this,2,'M')" style="padding:.28rem .7rem;font-size:.78rem;background:#ffedd5;color:#92370a;border-radius:7px;border:2px solid #e67e22;">🎭 Manière</button>
+              <button class="btn" onclick="checkEx1(this,2,'C')" style="padding:.28rem .7rem;font-size:.78rem;background:#ede9fe;color:#5b1c8a;border-radius:7px;border:2px solid #8e44ad;">❓ Cause</button>
+            </div>
+            <div class="feedback" id="fb2"></div>
+          </div>
+        </li>
+        <!-- Q3 -->
+        <li class="phrase-item">
+          <div class="phrase-num">3</div>
+          <div style="flex:1;">
+            <div class="phrase-text">
+              Le chien dort <span class="cc-souligné cc-maniere">calmement</span> près de la cheminée.
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" onclick="checkEx1(this,3,'T')" style="padding:.28rem .7rem;font-size:.78rem;background:#dbeafe;color:#1a4a99;border-radius:7px;border:2px solid #2e6bc9;">⏰ Temps</button>
+              <button class="btn" onclick="checkEx1(this,3,'L')" style="padding:.28rem .7rem;font-size:.78rem;background:#d1fae5;color:#155e3a;border-radius:7px;border:2px solid #27ae60;">📍 Lieu</button>
+              <button class="btn" onclick="checkEx1(this,3,'M')" style="padding:.28rem .7rem;font-size:.78rem;background:#ffedd5;color:#92370a;border-radius:7px;border:2px solid #e67e22;">🎭 Manière</button>
+              <button class="btn" onclick="checkEx1(this,3,'C')" style="padding:.28rem .7rem;font-size:.78rem;background:#ede9fe;color:#5b1c8a;border-radius:7px;border:2px solid #8e44ad;">❓ Cause</button>
+            </div>
+            <div class="feedback" id="fb3"></div>
+          </div>
+        </li>
+        <!-- Q4 -->
+        <li class="phrase-item">
+          <div class="phrase-num">4</div>
+          <div style="flex:1;">
+            <div class="phrase-text">
+              <span class="cc-souligné cc-cause">À cause de la tempête</span>, l'école est fermée.
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" onclick="checkEx1(this,4,'T')" style="padding:.28rem .7rem;font-size:.78rem;background:#dbeafe;color:#1a4a99;border-radius:7px;border:2px solid #2e6bc9;">⏰ Temps</button>
+              <button class="btn" onclick="checkEx1(this,4,'L')" style="padding:.28rem .7rem;font-size:.78rem;background:#d1fae5;color:#155e3a;border-radius:7px;border:2px solid #27ae60;">📍 Lieu</button>
+              <button class="btn" onclick="checkEx1(this,4,'M')" style="padding:.28rem .7rem;font-size:.78rem;background:#ffedd5;color:#92370a;border-radius:7px;border:2px solid #e67e22;">🎭 Manière</button>
+              <button class="btn" onclick="checkEx1(this,4,'C')" style="padding:.28rem .7rem;font-size:.78rem;background:#ede9fe;color:#5b1c8a;border-radius:7px;border:2px solid #8e44ad;">❓ Cause</button>
+            </div>
+            <div class="feedback" id="fb4"></div>
+          </div>
+        </li>
+        <!-- Q5 -->
+        <li class="phrase-item">
+          <div class="phrase-num">5</div>
+          <div style="flex:1;">
+            <div class="phrase-text">
+              Nous partirons <span class="cc-souligné cc-temps">demain matin</span> pour les vacances.
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" onclick="checkEx1(this,5,'T')" style="padding:.28rem .7rem;font-size:.78rem;background:#dbeafe;color:#1a4a99;border-radius:7px;border:2px solid #2e6bc9;">⏰ Temps</button>
+              <button class="btn" onclick="checkEx1(this,5,'L')" style="padding:.28rem .7rem;font-size:.78rem;background:#d1fae5;color:#155e3a;border-radius:7px;border:2px solid #27ae60;">📍 Lieu</button>
+              <button class="btn" onclick="checkEx1(this,5,'M')" style="padding:.28rem .7rem;font-size:.78rem;background:#ffedd5;color:#92370a;border-radius:7px;border:2px solid #e67e22;">🎭 Manière</button>
+              <button class="btn" onclick="checkEx1(this,5,'C')" style="padding:.28rem .7rem;font-size:.78rem;background:#ede9fe;color:#5b1c8a;border-radius:7px;border:2px solid #8e44ad;">❓ Cause</button>
+            </div>
+            <div class="feedback" id="fb5"></div>
+          </div>
+        </li>
+        <!-- Q6 -->
+        <li class="phrase-item">
+          <div class="phrase-num">6</div>
+          <div style="flex:1;">
+            <div class="phrase-text">
+              Léa court <span class="cc-souligné cc-maniere">avec légèreté</span> sur la piste.
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" onclick="checkEx1(this,6,'T')" style="padding:.28rem .7rem;font-size:.78rem;background:#dbeafe;color:#1a4a99;border-radius:7px;border:2px solid #2e6bc9;">⏰ Temps</button>
+              <button class="btn" onclick="checkEx1(this,6,'L')" style="padding:.28rem .7rem;font-size:.78rem;background:#d1fae5;color:#155e3a;border-radius:7px;border:2px solid #27ae60;">📍 Lieu</button>
+              <button class="btn" onclick="checkEx1(this,6,'M')" style="padding:.28rem .7rem;font-size:.78rem;background:#ffedd5;color:#92370a;border-radius:7px;border:2px solid #e67e22;">🎭 Manière</button>
+              <button class="btn" onclick="checkEx1(this,6,'C')" style="padding:.28rem .7rem;font-size:.78rem;background:#ede9fe;color:#5b1c8a;border-radius:7px;border:2px solid #8e44ad;">❓ Cause</button>
+            </div>
+            <div class="feedback" id="fb6"></div>
+          </div>
+        </li>
+        <!-- Q7 -->
+        <li class="phrase-item">
+          <div class="phrase-num">7</div>
+          <div style="flex:1;">
+            <div class="phrase-text">
+              <span class="cc-souligné cc-cause">Par peur du tonnerre</span>, le chat se cache sous le lit.
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" onclick="checkEx1(this,7,'T')" style="padding:.28rem .7rem;font-size:.78rem;background:#dbeafe;color:#1a4a99;border-radius:7px;border:2px solid #2e6bc9;">⏰ Temps</button>
+              <button class="btn" onclick="checkEx1(this,7,'L')" style="padding:.28rem .7rem;font-size:.78rem;background:#d1fae5;color:#155e3a;border-radius:7px;border:2px solid #27ae60;">📍 Lieu</button>
+              <button class="btn" onclick="checkEx1(this,7,'M')" style="padding:.28rem .7rem;font-size:.78rem;background:#ffedd5;color:#92370a;border-radius:7px;border:2px solid #e67e22;">🎭 Manière</button>
+              <button class="btn" onclick="checkEx1(this,7,'C')" style="padding:.28rem .7rem;font-size:.78rem;background:#ede9fe;color:#5b1c8a;border-radius:7px;border:2px solid #8e44ad;">❓ Cause</button>
+            </div>
+            <div class="feedback" id="fb7"></div>
+          </div>
+        </li>
+        <!-- Q8 -->
+        <li class="phrase-item">
+          <div class="phrase-num">8</div>
+          <div style="flex:1;">
+            <div class="phrase-text">
+              Les touristes se promènent <span class="cc-souligné cc-lieu">au bord de la mer</span>.
+            </div>
+            <div class="btn-row" style="margin-top:.5rem;">
+              <button class="btn" onclick="checkEx1(this,8,'T')" style="padding:.28rem .7rem;font-size:.78rem;background:#dbeafe;color:#1a4a99;border-radius:7px;border:2px solid #2e6bc9;">⏰ Temps</button>
+              <button class="btn" onclick="checkEx1(this,8,'L')" style="padding:.28rem .7rem;font-size:.78rem;background:#d1fae5;color:#155e3a;border-radius:7px;border:2px solid #27ae60;">📍 Lieu</button>
+              <button class="btn" onclick="checkEx1(this,8,'M')" style="padding:.28rem .7rem;font-size:.78rem;background:#ffedd5;color:#92370a;border-radius:7px;border:2px solid #e67e22;">🎭 Manière</button>
+              <button class="btn" onclick="checkEx1(this,8,'C')" style="padding:.28rem .7rem;font-size:.78rem;background:#ede9fe;color:#5b1c8a;border-radius:7px;border:2px solid #8e44ad;">❓ Cause</button>
+            </div>
+            <div class="feedback" id="fb8"></div>
+          </div>
+        </li>
+      </ul>
+
+      <div id="score1" class="score-box"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       EXERCICE 2 – QCM Question à formuler
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="card-header ex2-header">
+      <div class="card-icon">❓</div>
+      <div class="card-title">Exercice 2 – Quelle question pose-t-on ?</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.88rem;margin-bottom:1rem;color:#555;">
+        <strong>Consigne :</strong> Pour chaque CC en <strong>gras</strong>, choisis la bonne question qui permet de l'identifier.
+      </p>
+      <div class="qcm-list" id="qcm-list">
+
+        <div class="qcm-item">
+          <div class="qcm-question">1. Lucas travaille <strong>avec soin</strong>.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM(this,1,'Q')" data-q="1">Quand ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,1,'O')" data-q="1">Où ?</button>
+            <button class="qcm-btn correct-ans" onclick="checkQCM(this,1,'C')" data-q="1">Comment ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,1,'P')" data-q="1">Pourquoi ?</button>
+          </div>
+          <div class="feedback" id="qfb1"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-question">2. <strong>Pendant les vacances</strong>, ma famille voyage en Italie.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn correct-ans" onclick="checkQCM(this,2,'Q')" data-q="2">Quand ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,2,'O')" data-q="2">Où ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,2,'C')" data-q="2">Comment ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,2,'P')" data-q="2">Pourquoi ?</button>
+          </div>
+          <div class="feedback" id="qfb2"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-question">3. Les enfants jouent <strong>dans la cour de récréation</strong>.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM(this,3,'Q')" data-q="3">Quand ?</button>
+            <button class="qcm-btn correct-ans" onclick="checkQCM(this,3,'O')" data-q="3">Où ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,3,'C')" data-q="3">Comment ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,3,'P')" data-q="3">Pourquoi ?</button>
+          </div>
+          <div class="feedback" id="qfb3"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-question">4. <strong>En raison du verglas</strong>, les routes sont dangereuses.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM(this,4,'Q')" data-q="4">Quand ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,4,'O')" data-q="4">Où ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,4,'C')" data-q="4">Comment ?</button>
+            <button class="qcm-btn correct-ans" onclick="checkQCM(this,4,'P')" data-q="4">Pourquoi ?</button>
+          </div>
+          <div class="feedback" id="qfb4"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-question">5. La maîtresse explique la leçon <strong>doucement</strong>.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn" onclick="checkQCM(this,5,'Q')" data-q="5">Quand ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,5,'O')" data-q="5">Où ?</button>
+            <button class="qcm-btn correct-ans" onclick="checkQCM(this,5,'C')" data-q="5">Comment ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,5,'P')" data-q="5">Pourquoi ?</button>
+          </div>
+          <div class="feedback" id="qfb5"></div>
+        </div>
+
+        <div class="qcm-item">
+          <div class="qcm-question">6. <strong>Le soir</strong>, papa lit un livre avant de dormir.</div>
+          <div class="qcm-options">
+            <button class="qcm-btn correct-ans" onclick="checkQCM(this,6,'Q')" data-q="6">Quand ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,6,'O')" data-q="6">Où ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,6,'C')" data-q="6">Comment ?</button>
+            <button class="qcm-btn" onclick="checkQCM(this,6,'P')" data-q="6">Pourquoi ?</button>
+          </div>
+          <div class="feedback" id="qfb6"></div>
+        </div>
+
+      </div>
+      <div id="score2" class="score-box"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       EXERCICE 3 – Classer
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="card-header ex3-header">
+      <div class="card-icon">🗂️</div>
+      <div class="card-title">Exercice 3 – Classe les compléments circonstanciels</div>
+    </div>
+    <div class="card-body">
+      <p style="font-size:.88rem;margin-bottom:1rem;color:#555;">
+        <strong>Consigne :</strong> Clique sur chaque CC ci-dessous, puis clique sur la colonne correspondante pour le classer.
+      </p>
+
+      <div class="mots-a-classer" id="mots-bank">
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="T">hier soir</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="L">à Paris</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="M">en silence</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="C">grâce au soleil</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="T">pendant l'hiver</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="L">sous la table</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="M">avec prudence</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="C">par curiosité</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="T">la semaine prochaine</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="L">devant la maison</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="M">rapidement</span>
+        <span class="mot-chip" onclick="selectMot(this)" data-cat="C">à cause de la fatigue</span>
+      </div>
+
+      <div class="classer-grid" id="classer-grid">
+        <div class="classer-col temps" onclick="dropMot(this,'T')">
+          <div class="classer-col-title">⏰ Temps</div>
+          <div class="drop-zone" id="drop-T"></div>
+        </div>
+        <div class="classer-col lieu" onclick="dropMot(this,'L')">
+          <div class="classer-col-title">📍 Lieu</div>
+          <div class="drop-zone" id="drop-L"></div>
+        </div>
+        <div class="classer-col maniere" onclick="dropMot(this,'M')">
+          <div class="classer-col-title">🎭 Manière</div>
+          <div class="drop-zone" id="drop-M"></div>
+        </div>
+        <div class="classer-col cause" onclick="dropMot(this,'C')">
+          <div class="classer-col-title">❓ Cause</div>
+          <div class="drop-zone" id="drop-C"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-success" onclick="checkEx3()">✅ Vérifier</button>
+        <button class="btn btn-reset" onclick="resetEx3()">🔄 Recommencer</button>
+      </div>
+      <div id="score3" class="score-box"></div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       CORRIGÉ
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="card-header corrige-header">
+      <div class="card-icon">✅</div>
+      <div class="card-title">Corrigé complet des exercices</div>
+    </div>
+    <div class="card-body">
+      <div class="btn-row">
+        <button class="btn btn-warning" onclick="toggleCorrige()">👁️ Afficher / Masquer le corrigé</button>
+      </div>
+
+      <div class="corrige-section" id="corrige-section">
+
+        <h3 style="font-family:'Baloo 2',cursive;font-size:1rem;margin:1.2rem 0 .6rem;color:#1a3a6b;">📗 Exercice 1 – Identifier la nature du CC</h3>
+        <table class="corrige-table">
+          <thead>
+            <tr><th>N°</th><th>CC souligné</th><th>Nature</th><th>Justification</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Le matin</td><td><span class="badge t">Temps</span></td><td>Répond à <em>Quand ?</em></td></tr>
+            <tr><td>2</td><td>dans son casier</td><td><span class="badge l">Lieu</span></td><td>Répond à <em>Où ?</em></td></tr>
+            <tr><td>3</td><td>calmement</td><td><span class="badge m">Manière</span></td><td>Répond à <em>Comment ?</em></td></tr>
+            <tr><td>4</td><td>À cause de la tempête</td><td><span class="badge c">Cause</span></td><td>Répond à <em>Pourquoi ?</em></td></tr>
+            <tr><td>5</td><td>demain matin</td><td><span class="badge t">Temps</span></td><td>Répond à <em>Quand ?</em></td></tr>
+            <tr><td>6</td><td>avec légèreté</td><td><span class="badge m">Manière</span></td><td>Répond à <em>Comment ?</em></td></tr>
+            <tr><td>7</td><td>Par peur du tonnerre</td><td><span class="badge c">Cause</span></td><td>Répond à <em>Pourquoi ?</em></td></tr>
+            <tr><td>8</td><td>au bord de la mer</td><td><span class="badge l">Lieu</span></td><td>Répond à <em>Où ?</em></td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-family:'Baloo 2',cursive;font-size:1rem;margin:1.4rem 0 .6rem;color:#1a3a6b;">📙 Exercice 2 – La bonne question</h3>
+        <table class="corrige-table">
+          <thead>
+            <tr><th>N°</th><th>CC</th><th>Question</th><th>Type</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>avec soin</td><td><em>Comment ?</em></td><td><span class="badge m">Manière</span></td></tr>
+            <tr><td>2</td><td>Pendant les vacances</td><td><em>Quand ?</em></td><td><span class="badge t">Temps</span></td></tr>
+            <tr><td>3</td><td>dans la cour de récréation</td><td><em>Où ?</em></td><td><span class="badge l">Lieu</span></td></tr>
+            <tr><td>4</td><td>En raison du verglas</td><td><em>Pourquoi ?</em></td><td><span class="badge c">Cause</span></td></tr>
+            <tr><td>5</td><td>doucement</td><td><em>Comment ?</em></td><td><span class="badge m">Manière</span></td></tr>
+            <tr><td>6</td><td>Le soir</td><td><em>Quand ?</em></td><td><span class="badge t">Temps</span></td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-family:'Baloo 2',cursive;font-size:1rem;margin:1.4rem 0 .6rem;color:#1a3a6b;">📘 Exercice 3 – Classement</h3>
+        <table class="corrige-table">
+          <thead>
+            <tr><th><span style="color:#2e6bc9;">⏰ Temps</span></th><th><span style="color:#27ae60;">📍 Lieu</span></th><th><span style="color:#e67e22;">🎭 Manière</span></th><th><span style="color:#8e44ad;">❓ Cause</span></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>hier soir<br>pendant l'hiver<br>la semaine prochaine</td>
+              <td>à Paris<br>sous la table<br>devant la maison</td>
+              <td>en silence<br>avec prudence<br>rapidement</td>
+              <td>grâce au soleil<br>par curiosité<br>à cause de la fatigue</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  ✏️ Exercice de <strong>Sid KHALIFA</strong> — Niveau CM2 — Grammaire française
+</footer>
+
+
+<script>
+/* ── EX1 ── */
+const ex1Answers = {1:'T',2:'L',3:'M',4:'C',5:'T',6:'M',7:'C',8:'L'};
+const ex1Labels  = {T:'⏰ Temps',L:'📍 Lieu',M:'🎭 Manière',C:'❓ Cause'};
+let ex1Done = {};
+
+function checkEx1(btn, q, ans) {
+  if (ex1Done[q]) return;
+  const correct = ex1Answers[q];
+  const fb = document.getElementById('fb'+q);
+  const btns = btn.parentElement.querySelectorAll('.btn');
+  btns.forEach(b => b.style.pointerEvents='none');
+  if (ans === correct) {
+    btn.style.background='#d1fae5'; btn.style.borderColor='#27ae60'; btn.style.color='#155e3a';
+    fb.textContent = '✅ Bravo ! C\'est bien un CC de ' + ex1Labels[correct] + '.';
+    fb.className = 'feedback ok';
+  } else {
+    btn.style.background='#fee2e2'; btn.style.borderColor='#e74c3c'; btn.style.color='#7f1d1d';
+    fb.textContent = '❌ Pas tout à fait. La bonne réponse est : ' + ex1Labels[correct] + '.';
+    fb.className = 'feedback nok';
+    // show correct
+    btns.forEach(b => { if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'"+correct+"'")) {
+      b.style.background='#d1fae5'; b.style.borderColor='#27ae60'; b.style.color='#155e3a';
+    }});
+  }
+  ex1Done[q] = true;
+  checkScore1();
+}
+
+function checkScore1() {
+  if (Object.keys(ex1Done).length === 8) {
+    const correct = Object.entries(ex1Done).filter(_=>_).length; // all done = all attempted
+    // count green feedbacks
+    let ok = 0;
+    for(let i=1;i<=8;i++){
+      const fb=document.getElementById('fb'+i);
+      if(fb && fb.classList.contains('ok')) ok++;
+    }
+    const box = document.getElementById('score1');
+    box.textContent = '🎯 Score exercice 1 : ' + ok + ' / 8';
+    box.classList.add('visible');
+  }
+}
+
+/* ── QCM EX2 ── */
+const qcmAnswers = {1:'C',2:'Q',3:'O',4:'P',5:'C',6:'Q'};
+const qcmFeedbacks = {
+  1: {C:'✅ Correct ! « avec soin » répond à la question Comment ?', default:'❌ Non. La bonne réponse est : Comment ?'},
+  2: {Q:'✅ Correct ! « Pendant les vacances » répond à Quand ?', default:'❌ Non. La bonne réponse est : Quand ?'},
+  3: {O:'✅ Correct ! « dans la cour de récréation » répond à Où ?', default:'❌ Non. La bonne réponse est : Où ?'},
+  4: {P:'✅ Correct ! « En raison du verglas » répond à Pourquoi ?', default:'❌ Non. La bonne réponse est : Pourquoi ?'},
+  5: {C:'✅ Correct ! « doucement » répond à Comment ?', default:'❌ Non. La bonne réponse est : Comment ?'},
+  6: {Q:'✅ Correct ! « Le soir » répond à Quand ?', default:'❌ Non. La bonne réponse est : Quand ?'},
+};
+let qcmDone = {};
+
+function checkQCM(btn, q, ans) {
+  if (qcmDone[q]) return;
+  const correct = qcmAnswers[q];
+  const fb = document.getElementById('qfb'+q);
+  const btns = btn.parentElement.querySelectorAll('.qcm-btn');
+  btns.forEach(b => b.style.pointerEvents='none');
+  if (ans === correct) {
+    btn.classList.add('correct');
+    fb.textContent = qcmFeedbacks[q][ans];
+    fb.className='feedback ok';
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = qcmFeedbacks[q].default;
+    fb.className='feedback nok';
+    btns.forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes("'"+correct+"'"))
+        b.classList.add('show-correct');
+    });
+  }
+  qcmDone[q] = true;
+  checkScore2();
+}
+
+function checkScore2() {
+  if (Object.keys(qcmDone).length === 6) {
+    let ok = 0;
+    for(let i=1;i<=6;i++){
+      const fb=document.getElementById('qfb'+i);
+      if(fb && fb.classList.contains('ok')) ok++;
+    }
+    const box = document.getElementById('score2');
+    box.textContent = '🎯 Score exercice 2 : ' + ok + ' / 6';
+    box.classList.add('visible');
+  }
+}
+
+/* ── EX3 ── */
+let selectedMot = null;
+
+function selectMot(el) {
+  if (el.classList.contains('placed')) return;
+  document.querySelectorAll('.mot-chip').forEach(c => c.style.outline='none');
+  if (selectedMot === el) { selectedMot = null; return; }
+  selectedMot = el;
+  el.style.outline = '3px solid #1a3a6b';
+}
+
+function dropMot(colEl, cat) {
+  if (!selectedMot) return;
+  const chipCat = selectedMot.dataset.cat;
+  const label = selectedMot.textContent;
+  selectedMot.style.outline='none';
+
+  const chip = document.createElement('span');
+  chip.className = 'drop-chip ' + (cat==='T'?'temps':cat==='L'?'lieu':cat==='M'?'maniere':'cause');
+  chip.textContent = label;
+  chip.dataset.cat = chipCat;
+  chip.dataset.placed = cat;
+  chip.title='Clique pour retirer';
+  chip.onclick = function() {
+    // restore to bank
+    document.querySelectorAll('#mots-bank .mot-chip').forEach(c => {
+      if(c.textContent===label){ c.classList.remove('placed'); c.style.pointerEvents=''; }
+    });
+    chip.remove();
+  };
+
+  document.getElementById('drop-'+cat).appendChild(chip);
+  selectedMot.classList.add('placed');
+  selectedMot.style.pointerEvents='none';
+  selectedMot = null;
+}
+
+function checkEx3() {
+  let ok=0, total=0;
+  document.querySelectorAll('.drop-chip').forEach(chip => {
+    total++;
+    if(chip.dataset.cat === chip.dataset.placed) {
+      chip.style.opacity='1'; chip.style.border='2px solid #27ae60'; ok++;
+    } else {
+      chip.style.opacity='.6'; chip.style.border='2px solid #e74c3c'; chip.style.textDecoration='line-through';
+    }
+  });
+  if(total===0){ alert('Place d\'abord les compléments dans les colonnes !'); return; }
+  const box = document.getElementById('score3');
+  box.textContent = '🎯 Score exercice 3 : ' + ok + ' / ' + total + ' — ' + (ok===12?'Parfait ! 🏆':ok>=8?'Très bien !':'Continue tes efforts !');
+  box.classList.add('visible');
+}
+
+function resetEx3() {
+  document.querySelectorAll('.drop-zone').forEach(z => z.innerHTML='');
+  document.querySelectorAll('#mots-bank .mot-chip').forEach(c => {
+    c.classList.remove('placed'); c.style.pointerEvents=''; c.style.outline='none';
+  });
+  selectedMot=null;
+  const box=document.getElementById('score3');
+  box.classList.remove('visible');
+}
+
+/* ── CORRIGÉ ── */
+function toggleCorrige() {
+  const s = document.getElementById('corrige-section');
+  s.classList.toggle('visible');
+}
+</script>
+</body>
+</html>
